@@ -1,0 +1,85 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.new {
+  background: var(--st-new-bg);
+  color: var(--st-new-ink);
+}
+
+.paid {
+  background: var(--st-paid-bg);
+  color: var(--st-paid-ink);
+}
+
+.shipped {
+  background: var(--st-shipped-bg);
+  color: var(--st-shipped-ink);
+}
+
+.delivered {
+  background: var(--st-delivered-bg);
+  color: var(--st-delivered-ink);
+}
+
+.cancelled {
+  background: var(--st-cancelled-bg);
+  color: var(--st-cancelled-ink);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.address {
+  font-size: 14px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.total {
+  font-size: 18px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}

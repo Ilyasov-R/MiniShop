@@ -1,0 +1,255 @@
+/* Шрифты подключены в index.html: Unbounded (заголовки, цены) и Onest (текст), оба с кириллицей */
+
+:root {
+  color-scheme: light dark;
+
+  --font-display: 'Unbounded', 'Onest', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Поверхности и текст */
+  --bg: #eef0f4;
+  --surface: #ffffff;
+  --surface-2: #f6f7fa;
+  --glass: rgba(255, 255, 255, 0.82);
+  --ink: #12151c;
+  --muted: #667085;
+  --line: #e1e4eb;
+  --img-bg: #e3e6ee;
+
+  /* Акцент и состояния */
+  --primary: #2b4bff;
+  --primary-hover: #1f3be0;
+  --on-primary: #ffffff;
+  --primary-soft: #e4e9ff;
+  --danger: #d92d20;
+  --danger-soft: #fdecea;
+  --success: #12805c;
+
+  /* Плитки категорий */
+  --tile-1: #f6e58d;
+  --tile-2: #d9d3ff;
+  --tile-3: #c8f0dc;
+  --tile-4: #ffd8c6;
+  --tile-ink: #12151c;
+
+  /* Статусы заказов */
+  --st-new-bg: #fff1c2;
+  --st-new-ink: #7a4a00;
+  --st-paid-bg: #dbe4ff;
+  --st-paid-ink: #1b3bb8;
+  --st-shipped-bg: #e8defa;
+  --st-shipped-ink: #54309a;
+  --st-delivered-bg: #d3f3e3;
+  --st-delivered-ink: #0d6246;
+  --st-cancelled-bg: #fde0dc;
+  --st-cancelled-ink: #a1261c;
+
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 28px;
+  --shadow: 0 10px 30px -12px rgba(18, 21, 28, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1016;
+    --surface: #161a23;
+    --surface-2: #1d222d;
+    --glass: rgba(22, 26, 35, 0.82);
+    --ink: #eceef5;
+    --muted: #9aa3b5;
+    --line: #272d3a;
+    --img-bg: #222836;
+
+    --primary: #7088ff;
+    --primary-hover: #8a9eff;
+    --on-primary: #0d1016;
+    --primary-soft: #232a4d;
+    --danger: #ff7b6e;
+    --danger-soft: #3a1f1d;
+    --success: #4ccf9d;
+
+    --tile-1: #3d3a1c;
+    --tile-2: #2c2850;
+    --tile-3: #1c3b30;
+    --tile-4: #43271b;
+    --tile-ink: #eceef5;
+
+    --st-new-bg: #3d3210;
+    --st-new-ink: #ffd666;
+    --st-paid-bg: #1f2b57;
+    --st-paid-ink: #a9baff;
+    --st-shipped-bg: #2f2550;
+    --st-shipped-ink: #c9b6ff;
+    --st-delivered-bg: #17382c;
+    --st-delivered-ink: #7fe0b8;
+    --st-cancelled-bg: #3a1f1d;
+    --st-cancelled-ink: #ff9a8f;
+
+    --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 40px);
+}
+
+h2 {
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+a {
+  color: var(--primary);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 0;
+  transition: border-color 0.15s;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--muted);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--primary-soft);
+  border-color: var(--primary);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn,
+.btn-ghost,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+}
+
+.btn:active:not(:disabled),
+.btn-ghost:active:not(:disabled),
+.btn-danger:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn {
+  border: none;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-ghost {
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--muted);
+}
+
+.btn-danger {
+  border: 1.5px solid var(--danger);
+  background: transparent;
+  color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+
+.btn:disabled,
+.btn-ghost:disabled,
+.btn-danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  padding: 24px;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,28 @@
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.search {
+  flex: 1 1 260px;
+  border-radius: 999px;
+  padding-left: 20px;
+}
+
+.price {
+  width: 110px;
+  border-radius: 999px;
+  padding-left: 18px;
+}
+
+.form select {
+  border-radius: 999px;
+  padding-left: 18px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
